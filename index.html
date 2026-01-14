@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Test Cocktail 2040 — Quel fruit es-tu ?</title>
+  <style>
+    :root{
+      --bg:#0b0b10;
+      --card:#121220;
+      --card2:#17172a;
+      --text:#f5f6ff;
+      --muted:#b7b8d6;
+      --accent:#9b5cff;
+      --accent2:#35d4ff;
+      --ok:#3cff9a;
+      --warn:#ffcc66;
+      --danger:#ff5c7a;
+      --radius:18px;
+      --shadow: 0 14px 40px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 20% 10%, rgba(155,92,255,.18), transparent 55%),
+                  radial-gradient(900px 700px at 80% 30%, rgba(53,212,255,.14), transparent 55%),
+                  radial-gradient(700px 700px at 50% 90%, rgba(60,255,154,.10), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+    .wrap{width:min(980px,100%);}
+    header{
+      display:flex; gap:16px; align-items:center; justify-content:space-between;
+      margin-bottom:16px;
+    }
+    .brand{
+      display:flex; gap:12px; align-items:center;
+    }
+    .logo{
+      width:42px;height:42px;border-radius:14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow:0 10px 25px rgba(155,92,255,.25);
+    }
+    h1{font-size:20px; margin:0;}
+    .subtitle{margin:0;color:var(--muted); font-size:13px;}
+    .pill{
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      padding:8px 10px;
+      border-radius:999px;
+      color:var(--muted);
+      font-size:12px;
+      white-space:nowrap;
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card-inner{padding:18px;}
+    .row{display:flex; gap:14px; flex-wrap:wrap;}
+    .col{flex:1 1 320px;}
+    .hero{
+      background: linear-gradient(135deg, rgba(155,92,255,.22), rgba(53,212,255,.12));
+      border-bottom:1px solid rgba(255,255,255,.10);
+      padding:18px;
+    }
+    .hero h2{margin:0 0 6px 0; font-size:18px;}
+    .hero p{margin:0; color:var(--muted); font-size:13px; line-height:1.4;}
+    .btn{
+      border:0;
+      cursor:pointer;
+      color:var(--text);
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      padding:12px 14px;
+      border-radius:14px;
+      font-weight:650;
+      box-shadow:0 12px 25px rgba(155,92,255,.20);
+      transition: transform .08s ease;
+    }
+    .btn:active{transform: translateY(1px) scale(.99);}
+    .btn-ghost{
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:none;
+      color:var(--text);
+    }
+    .btn-small{padding:10px 12px; border-radius:12px; font-weight:600;}
+    .actions{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+    .progress{
+      height:10px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:999px;
+      overflow:hidden;
+    }
+    .bar{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, var(--ok), var(--accent2), var(--accent));
+      transition: width .25s ease;
+    }
+
+    .qtitle{margin:0 0 10px 0; font-size:16px;}
+    .choices{display:grid; gap:10px;}
+    .choice{
+      text-align:left;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      color:var(--text);
+      cursor:pointer;
+      transition: background .12s ease, border-color .12s ease, transform .08s ease;
+    }
+    .choice:hover{
+      background: rgba(255,255,255,.06);
+      border-color: rgba(255,255,255,.20);
+    }
+    .choice:active{transform: scale(.995);}
+    .meta{display:flex; justify-content:space-between; color:var(--muted); font-size:12px; margin-top:10px;}
+    .tag{
+      display:inline-flex;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color:var(--muted);
+      margin-right:8px;
+    }
+
+    .result-box{
+      background: linear-gradient(180deg, rgba(0,0,0,.20), rgba(0,0,0,.08));
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      padding:16px;
+    }
+    .big{
+      font-size:22px;
+      margin:0 0 8px 0;
+    }
+    .muted{color:var(--muted); margin:0; line-height:1.5;}
+    .grid2{display:grid; gap:12px; grid-template-columns: repeat(2, minmax(0,1fr));}
+    @media (max-width:720px){ .grid2{grid-template-columns:1fr;} }
+
+    .drink{
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      padding:12px;
+    }
+    .drink h4{margin:0 0 6px 0;}
+    .drink ul{margin:0; padding-left:18px; color:var(--muted); font-size:13px; line-height:1.5;}
+    footer{margin-top:14px; color:rgba(255,255,255,.35); font-size:12px; text-align:center;}
+    .hide{display:none;}
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:10px;
+      padding:2px 8px;
+      color:var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Test Cocktail 2040</h1>
+          <p class="subtitle">Trouve ton fruit + ton cocktail (alcool & sans alcool) en 60 secondes.</p>
+        </div>
+      </div>
+      <div class="pill">Mode stand ✅ tablette / mobile • Offline</div>
+    </header>
+
+    <div class="card" id="app">
+      <div class="hero">
+        <div class="row" style="align-items:center; justify-content:space-between;">
+          <div class="col">
+            <h2>Quel fruit es-tu… et qu’est-ce que tu bois en 2040 ?</h2>
+            <p>Réponds selon ton mood, ton goût, ta manière d’être. À la fin, on te sort un profil + une recette rapide à servir au stand.</p>
+          </div>
+          <div class="col" style="display:flex; justify-content:flex-end;">
+            <div class="actions">
+              <button class="btn btn-small" id="startBtn">Commencer</button>
+              <button class="btn btn-ghost btn-small" id="demoBtn" title="Pré-remplit des réponses pour tester vite">Démo</button>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <div class="progress" aria-label="Progression">
+            <div class="bar" id="bar"></div>
+          </div>
+          <div class="meta">
+            <span id="stepText">0 / 10</span>
+            <span>Astuce : <span class="kbd">1-4</span> pour choisir une réponse</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-inner">
+        <!-- Intro -->
+        <section id="intro">
+          <div class="row">
+            <div class="col">
+              <div class="result-box">
+                <p class="muted">
+                  <span class="tag">🍹 Stand</span>
+                  <span class="tag">🧠 Test personnalité</span>
+                  <span class="tag">🪐 2040</span>
+                </p>
+                <h3 class="big" style="margin-top:10px;">Résultat = 1 profil + 2 recettes</h3>
+                <p class="muted">
+                  On te propose une version <b>sans alcool</b> (0%) + une version <b>alcool</b> (option).
+                  Idéal pour servir vite et faire rire les gens.
+                </p>
+                <div style="margin-top:12px" class="actions">
+                  <button class="btn" id="startBtn2">Lancer le test</button>
+                  <button class="btn btn-ghost" id="resetBtn">Réinitialiser</button>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="result-box">
+                <h3 class="big">Profils possibles</h3>
+                <p class="muted">6 profils fruités, chacun avec une vibe :</p>
+                <p class="muted" style="margin-top:10px;">
+                  🍋 Agrume Électrique • 🥭 Mangue Solaire • 🍓 Fruits Rouges Nocturnes • 🍍 Ananas Aventurier • 🍐 Poire Minimaliste • 🍉 Pastèque Chill
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quiz -->
+        <section id="quiz" class="hide">
+          <h3 class="qtitle" id="qTitle">Question</h3>
+          <div class="choices" id="choices"></div>
+          <div class="actions" style="margin-top:12px;">
+            <button class="btn btn-ghost" id="backBtn">Retour</button>
+            <button class="btn btn-ghost" id="skipBtn" title="Passe la question (score neutre)">Passer</button>
+          </div>
+        </section>
+
+        <!-- Result -->
+        <section id="result" class="hide">
+          <div class="result-box">
+            <p class="muted" id="badgeLine"></p>
+            <h3 class="big" id="resTitle"></h3>
+            <p class="muted" id="resDesc"></p>
+
+            <div class="grid2" style="margin-top:14px;">
+              <div class="drink">
+                <h4 id="zeroTitle">Version 0%</h4>
+                <ul id="zeroList"></ul>
+              </div>
+              <div class="drink">
+                <h4 id="alcTitle">Version alcool</h4>
+                <ul id="alcList"></ul>
+              </div>
+            </div>
+
+            <div class="actions" style="margin-top:14px;">
+              <button class="btn" id="againBtn">Refaire le test</button>
+              <button class="btn btn-ghost" id="copy
